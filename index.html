@@ -32,7 +32,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .vig{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 38%,rgba(0,0,0,.78) 100%)}
 .veil{position:fixed;inset:0;z-index:6;background:#000;pointer-events:none;animation:v 2.8s ease-out forwards}
 @keyframes v{to{opacity:0;visibility:hidden}}
-main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:60px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(transparent,rgba(9,6,3,.82) 55%)}
+main{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:60px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:linear-gradient(transparent,rgba(9,6,3,.82) 55%)}
 .wrap{position:relative}
 .frame{position:relative}
 #art{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;touch-action:none;cursor:grab}
@@ -47,12 +47,12 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
 .orn i:last-child{transform:scaleX(-1)}
 .orn b{display:block;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 .phase1 .txt .l1,.phase1 .txt .l2{opacity:1;transform:none}
-.phase2 .txt .l3{opacity:.85;transform:none}
-.phase2 .txt .hint{opacity:.7;transform:none}
+.phase1 .txt .l2{transition-delay:.8s}
+.phase2 .txt .l3{opacity:.85;transform:none;transition-delay:.4s}
+.phase2 .txt .hint{opacity:.7;transform:none;transition-delay:1.2s}
 </style>
 </head>
 <body>
-<noscript><div style="position:fixed;z-index:20;inset:20px;color:#efe1c8;font:18px Georgia,serif;text-align:center">Please enable JavaScript to view this birthday animation.</div></noscript>
 <div class="vig"></div><div class="grain" id="gr"></div><div class="veil"></div><canvas id="fx"></canvas>
 <canvas id="art" aria-label="A bouquet of 23 dusty-rose tulips wrapped in lace and parchment, drawn like a diamond painting"></canvas>
 <main>
@@ -66,23 +66,18 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-  if (!window.THREE) {
-    document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\\/script>');
-  }
-</script>
-<script>
 (function(){
   var txt=document.querySelector(".txt");
   // film grain
   (function(){var c=document.createElement("canvas");c.width=c.height=140;var x=c.getContext("2d"),d=x.createImageData(140,140);
     for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
     x.putImageData(d,0,0);try{document.getElementById("gr").style.backgroundImage="url("+c.toDataURL()+")"}catch(e){}})();
-  if(!window.THREE){txt.textContent="The 3D library could not load. Check your internet connection and reload.";txt.style.opacity="1";return}
+  if(!window.THREE){txt.textContent="3D could not load. Try again.";return}
   var rnd=Math.random,C=THREE.Color,V=THREE.Vector3,DS=THREE.DoubleSide,TAU=6.2832;
   function sm(t){t=Math.max(0,Math.min(1,t));return t*t*t*(t*(t*6-15)+10)}
   function ew(t){t=Math.max(0,Math.min(1,t));return .5-.5*Math.cos(Math.PI*t)}
   var GW=240,GH=320,r3;
-  try{r3=new THREE.WebGLRenderer({antialias:false,alpha:true})}catch(e){txt.textContent="3D is not supported by this browser or device.";txt.style.opacity="1";return}
+  try{r3=new THREE.WebGLRenderer({antialias:false,alpha:true})}catch(e){txt.textContent="3D is not supported on this device.";return}
   r3.setPixelRatio(1);r3.setClearColor(0x000000,0);r3.shadowMap.enabled=true;r3.shadowMap.type=THREE.PCFSoftShadowMap;
   var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,.75,.1,100);
   scene.add(new THREE.HemisphereLight(0x8a5a40,0x150a06,.8));
@@ -294,10 +289,16 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
     F.forEach(function(p){
       p.y+=p.v*dt;if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}
       fc.globalAlpha=p.a*pk;fc.fillStyle=p.c;
+      var x=(p.x+Math.sin(T*.5+p.ph)*14)*dpr,y=p.y*dpr,s=p.s*dpr;
+      fc.fillRect(x,y,s,s);if(p.w)fc.fillRect(x+s,y+s*.4,s*.8,s*.6);
+    });
+    fc.fillStyle="#ffe2a8";
+    S.forEach(function(s){
+      var al=Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),8)*sm((T-4)/3);if(al<.03)return;
       var x=(rc.left+s.x*rc.width)*dpr,y=(rc.top+s.y*rc.height)*dpr,z=s.z*dpr;
       fc.globalAlpha=al;fc.fillRect(x-z,y,z*2+dpr,dpr);fc.fillRect(x,y-z,dpr,z*2+dpr);
     });
-    if(!phase1&&T>8.5){phase1=true;document.body.classList.add("phase1")}
+    if(!phase1&&T>9){phase1=true;document.body.classList.add("phase1")}
     if(!phase2&&T>16){phase2=true;document.body.classList.add("phase2")}
   })();
 })();
