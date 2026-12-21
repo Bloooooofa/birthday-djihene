@@ -294,11 +294,11 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
     F.forEach(function(p){
       p.y+=p.v*dt;if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}
       fc.globalAlpha=p.a*pk;fc.fillStyle=p.c;
-      var al=Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),8)*sm((T-4)/3);if(al<.03)return;
       var x=(rc.left+s.x*rc.width)*dpr,y=(rc.top+s.y*rc.height)*dpr,z=s.z*dpr;
       fc.globalAlpha=al;fc.fillRect(x-z,y,z*2+dpr,dpr);fc.fillRect(x,y-z,dpr,z*2+dpr);
     });
-    if(!phase1&&T>8.5){phase1=true;document.body.classList.add("phase1")}\n    if(!phase2&&T>16){phase2=true;document.body.classList.add("phase2")}
+    if(!phase1&&T>8.5){phase1=true;document.body.classList.add("phase1")}
+    if(!phase2&&T>16){phase2=true;document.body.classList.add("phase2")}
   })();
 })();
 </script>
