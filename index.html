@@ -298,4 +298,9 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-directio
       var x=(rc.left+s.x*rc.width)*dpr,y=(rc.top+s.y*rc.height)*dpr,z=s.z*dpr;
       fc.globalAlpha=al;fc.fillRect(x-z,y,z*2+dpr,dpr);fc.fillRect(x,y-z,dpr,z*2+dpr);
     });
-    if(!done&&T>9){done
+    if(!done&&T>9){done&&T>9){done=true;document.body.classList.add("done")}
+  })();
+})();
+</script>
+</body>
+</html>
