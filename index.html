@@ -37,7 +37,7 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
 .frame{position:relative}
 #art{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;touch-action:none;cursor:grab}
 .txt{text-align:center;min-height:150px}
-.txt>*{opacity:1;transform:none;transition:opacity 2.4s ease,transform 2.4s ease}
+.txt>*{opacity:0;transform:translateY(8px);transition:opacity 2.4s ease,transform 2.4s ease}
 .txt .l1{font:italic 500 21px/1.2 var(--serif);color:var(--muted);letter-spacing:.04em}
 .txt .l2{font:400 clamp(46px,14vw,66px)/1.05 var(--script);color:var(--gold);margin:2px 0 4px;text-shadow:0 0 22px rgba(255,170,70,.35)}
 .txt .l3{font:italic 500 16px/1.4 var(--serif);color:var(--ink)}
@@ -46,10 +46,9 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
 .orn i{display:block;width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn i:last-child{transform:scaleX(-1)}
 .orn b{display:block;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
-.done .txt>*{opacity:1;transform:none}
-.done .txt .l2{transition-delay:.8s}
-.done .txt .l3{transition-delay:1.8s;opacity:.85}
-.done .txt .hint{transition-delay:3s;opacity:.7}
+.phase1 .txt .l1,.phase1 .txt .l2{opacity:1;transform:none}
+.phase2 .txt .l3{opacity:.85;transform:none}
+.phase2 .txt .hint{opacity:.7;transform:none}
 </style>
 </head>
 <body>
@@ -258,7 +257,7 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
     var x=2.1*Math.cos(ba),y=2.2+gy+.35*Math.sin(ba*2.3),z=1.7*Math.sin(ba)+.3;
     return new V(tmpV.x+(x-tmpV.x)*u,tmpV.y+(y-tmpV.y)*u+Math.sin(Math.PI*Math.min(1,u))*.7,tmpV.z+(z-tmpV.z)*u);
   }
-  var o=new THREE.Object3D(),clock=new THREE.Clock(),T=0,done=false;
+  var o=new THREE.Object3D(),clock=new THREE.Clock(),T=0,phase1=false,phase2=false;
   (function loop(){
     requestAnimationFrame(loop);
     var dt=Math.min(clock.getDelta(),.05);T+=dt;
@@ -295,10 +294,11 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;flex-directio
     F.forEach(function(p){
       p.y+=p.v*dt;if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}
       fc.globalAlpha=p.a*pk;fc.fillStyle=p.c;
+      var al=Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),8)*sm((T-4)/3);if(al<.03)return;
       var x=(rc.left+s.x*rc.width)*dpr,y=(rc.top+s.y*rc.height)*dpr,z=s.z*dpr;
       fc.globalAlpha=al;fc.fillRect(x-z,y,z*2+dpr,dpr);fc.fillRect(x,y-z,dpr,z*2+dpr);
     });
-    if(!done&&T>9){done=true;document.body.classList.add("done")}
+    if(!phase1&&T>8.5){phase1=true;document.body.classList.add("phase1")}\n    if(!phase2&&T>16){phase2=true;document.body.classList.add("phase2")}
   })();
 })();
 </script>
