@@ -52,12 +52,13 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-directio
 .done .txt .hint{transition-delay:3s;opacity:.7}
 </style>
 </head>
-<body>\n<noscript><div style="position:fixed;z-index:20;inset:20px;color:#efe1c8;font:18px Georgia,serif;text-align:center">Please enable JavaScript to view this birthday animation.</div></noscript>
+<body>
+<noscript><div style="position:fixed;z-index:20;inset:20px;color:#efe1c8;font:18px Georgia,serif;text-align:center">Please enable JavaScript to view this birthday animation.</div></noscript>
 <div class="vig"></div><div class="grain" id="gr"></div><div class="veil"></div><canvas id="fx"></canvas>
 <canvas id="art" aria-label="A bouquet of 23 dusty-rose tulips wrapped in lace and parchment, drawn like a diamond painting"></canvas>
 <main>
   <div class="txt">
-    <div class="orn"><i></i><b></b><i></i></div>\n    <div id="loading" style="font:italic 15px Georgia,serif;color:#b49c78;opacity:1">Preparing something special…</div>
+    <div class="orn"><i></i><b></b><i></i></div>
     <div class="l1">Happy 23rd Birthday</div>
     <div class="l2">Djihene</div>
     <div class="l3">Twenty-three tulips, one for every year.</div>
@@ -294,16 +295,10 @@ main{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;flex-directio
     F.forEach(function(p){
       p.y+=p.v*dt;if(p.y>innerHeight+10){p.y=-10;p.x=Math.random()*innerWidth}
       fc.globalAlpha=p.a*pk;fc.fillStyle=p.c;
-      var x=(p.x+Math.sin(T*.5+p.ph)*14)*dpr,y=p.y*dpr,s=p.s*dpr;
-      fc.fillRect(x,y,s,s);if(p.w)fc.fillRect(x+s,y+s*.4,s*.8,s*.6);
-    });
-    fc.fillStyle="#ffe2a8";
-    S.forEach(function(s){
-      var al=Math.pow(Math.max(0,Math.sin(T*s.sp+s.ph)),8)*sm((T-4)/3);if(al<.03)return;
       var x=(rc.left+s.x*rc.width)*dpr,y=(rc.top+s.y*rc.height)*dpr,z=s.z*dpr;
       fc.globalAlpha=al;fc.fillRect(x-z,y,z*2+dpr,dpr);fc.fillRect(x,y-z,dpr,z*2+dpr);
     });
-    if(!done&&T>9){done=true;document.body.classList.add("done");var loading=document.getElementById("loading");if(loading)loading.remove()}
+    if(!done&&T>9){done=true;document.body.classList.add("done")}
   })();
 })();
 </script>
